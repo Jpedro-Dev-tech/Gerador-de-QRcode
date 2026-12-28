@@ -1,0 +1,24 @@
+plugins {
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src']
+        }
+    }
+}
+
+application {
+    mainClass = 'application.Main'
+}
+
+dependencies {
+    implementation 'com.google.zxing:core:3.6.0'
+    implementation 'com.google.zxing:javase:3.6.0'
+}
