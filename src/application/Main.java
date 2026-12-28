@@ -1,5 +1,5 @@
 package application;
-
+import application.entities.QRCode;
 import java.util.Scanner;
 
 public class Main {
@@ -14,6 +14,10 @@ public class Main {
         }else{
             System.out.println("Conteúdo recebido com sucesso!");
             System.out.println("Preparando geração do QR Code...");
+            QRCode qrCode = new QRCode();
+            qrCode.setConteudo(conteudo);
+            qrCode.setCaminhoArquivo("C:/GeradorQRCode/qrcode.png");
+            qrCode.gerarQRCode();
         }
     }
 }

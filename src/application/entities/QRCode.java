@@ -13,6 +13,7 @@ public class QRCode {
     private int largura = 300;
     private int altura = 300;
     private String caminhoArquivo;
+    private BitMatrix matrix;
 
     public QRCode() {
     }
@@ -64,18 +65,31 @@ public class QRCode {
 
         try {
             QRCodeWriter writer = new QRCodeWriter();
-            BitMatrix matrix = writer.encode(conteudo, BarcodeFormat.QR_CODE, largura, altura);
-            MatrixToImageWriter.writeToPath(matrix, "PNG", Path.of("qrcode.png"));
+            matrix = writer.encode(conteudo, BarcodeFormat.QR_CODE, largura, altura);
+            return salvarImagem();
 
-            System.out.println("QR code gerado com sucesso!");
-            return true;
-        } catch (WriterException | IOException e) {
+        } catch (WriterException e) {
             System.out.println("Erro ao gerar QR code: " + e.getMessage());
             return false;
         }
     }
 
-    public void salvarImagem() {
+    public boolean salvarImagem() {
+        if (caminhoArquivo == null ||  caminhoArquivo.isBlank()) {
+            return false;
+        }
+        if (matrix == null) {
+            return false;
+        }
+            try {
+                MatrixToImageWriter.writeToPath(matrix, "PNG", Path.of(caminhoArquivo));
+                System.out.println("QR code salvo com sucesso!");
+                return true;
+            }
+            catch (IOException e) {
+                System.out.println("Erro ao salvar QR code: " + e.getMessage());
+                return false;
+        }
     }
 
     public boolean validarConteudo() {
