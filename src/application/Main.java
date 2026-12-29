@@ -6,7 +6,7 @@ public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("Digite o conteúdo para gerar o QR Code: ");
+        System.out.print("Digite o conteúdo para gerar o QR Code: ");
         String conteudo = sc.nextLine();
 
         if (conteudo.isBlank()) {

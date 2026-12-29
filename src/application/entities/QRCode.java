@@ -18,11 +18,12 @@ public class QRCode {
     public QRCode() {
     }
 
-    public QRCode(String conteudo, int largura, int altura, String caminhoArquivo) {
+    public QRCode(String conteudo, int largura, int altura, String caminhoArquivo, BitMatrix matrix) {
         this.conteudo = conteudo;
         this.largura = largura;
         this.altura = altura;
         this.caminhoArquivo = caminhoArquivo;
+        this.matrix = matrix;
     }
 
     public String getConteudo() {
@@ -55,6 +56,14 @@ public class QRCode {
 
     public void setCaminhoArquivo(String caminhoArquivo) {
         this.caminhoArquivo = caminhoArquivo;
+    }
+
+    public BitMatrix getMatrix() {
+        return matrix;
+    }
+
+    public void setMatrix(BitMatrix matrix) {
+        this.matrix = matrix;
     }
 
     public boolean gerarQRCode() {
